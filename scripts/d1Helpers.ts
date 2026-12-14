@@ -1,10 +1,9 @@
-import { parseJSONC } from "../configHelpers/parseJSONC";
-import fs from "fs";
+import { getWorkerConfig } from "../configHelpers/getWorkerConfig";
 import crypto from "node:crypto";
 import path from "node:path";
 
 const HMAC_TRIM_LENGTH = 16;
-const D1_ROOT_DIR = ".wrangler/state/v3/d1/miniflare-D1DatabaseObject";
+const D1_ROOT_DIR = ".cloudflare/state/v3/d1/miniflare-D1DatabaseObject";
 // see https://github.com/cloudflare/workers-sdk/blob/f671934de19985285453af15f396b228b4a0858b/packages/miniflare/src/plugins/d1/index.ts#L133
 const UNIQUE_KEY = "miniflare-D1DatabaseObject";
 
@@ -25,22 +24,16 @@ function durableObjectNamespaceIdFromName(uniqueKey: string, name: string) {
 }
 
 export function getLocalPathForD1Binding(binding: string) {
-  const wranglerConfig = parseJSONC(fs.readFileSync("wrangler.jsonc", "utf-8"));
-  const databaseId = wranglerConfig.d1_databases.find(
-    (databaseConfig: any) => databaseConfig.binding === binding,
-  ).database_id;
+  const databaseId = getIdForD1Binding(binding);
   const namespaceId = durableObjectNamespaceIdFromName(UNIQUE_KEY, databaseId);
   const sqlitePath = path.join(D1_ROOT_DIR, `${namespaceId}.sqlite`);
   return sqlitePath;
 }
 
 export function getIdForD1Binding(binding: string, env?: string) {
-  const wranglerConfig = parseJSONC(fs.readFileSync("wrangler.jsonc", "utf-8"));
-  const databaseConfigs = env
-    ? wranglerConfig.env[env].d1_databases
-    : wranglerConfig.d1_databases;
-  const databaseId = databaseConfigs.find(
-    (databaseConfig: any) => databaseConfig.binding === binding,
-  ).database_id;
-  return databaseId;
+  const config = getWorkerConfig(env).env?.[binding];
+  if (!config || config.type !== "d1" || config.id === undefined) {
+    throw new Error(`No D1 binding with an id called ${binding}`);
+  }
+  return config.id;
 }

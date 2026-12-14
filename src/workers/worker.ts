@@ -46,7 +46,7 @@ export const addPTerryHeader = () =>
 
 /**
  * Middleware to only allow admins into the admin area
- * See also `assets.run_worker_first` in wrangler.jsonc, where /admin should
+ * See also `assets.runWorkerFirst` in cloudflare.config.ts, where /admin should
  * also be listed, to ensure the worker gets a chance to kick in even for
  * static requests.
  */
@@ -96,7 +96,7 @@ const get404 = async (env: Env) => {
 export default {
   async fetch(request, env, ctx) {
     // astro middleware doesn't run for static assets, even when
-    // `assets.run_worker_first` is set in wrangler.jsonc. But we can do
+    // `assets.runWorkerFirst` is set in cloudflare.config.ts. But we can do
     // middleware-like things here.
     // The astro cloudflare `handler` will deal with static asset requests but
     // bails out early without running middleware.

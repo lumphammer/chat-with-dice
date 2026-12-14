@@ -9,7 +9,7 @@ import { defineConfig } from "drizzle-kit";
 
 // "Args":
 //
-// DATABASE_BINDING should be the value of `binding` in your wrangler d1 config.
+// DATABASE_BINDING should be the name of a D1 binding in cloudflare.config.ts.
 // Pass LOCAL=yes when generating migrations to avoid loading the d1 driver, or
 // when launching drizzle studio on local.
 // Pass ENV to work in a particular cloudflare environment

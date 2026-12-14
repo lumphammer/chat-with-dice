@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "module": "esnext",
-  "include": [".astro/types.d.ts", "**/*"],
+  "include": [".astro/types.d.ts", ".cloudflare/types/index.d.ts", "**/*"],
   "exclude": ["dist"],
   "lib": ["dom", "esnext"],
   "compilerOptions": {
