@@ -4,7 +4,7 @@ import { defineConfig } from "drizzle-kit";
 
 // "Args":
 //
-// DO_BINDING should be the value of `binding` in your wrangler durable_objects config.
+// DO_BINDING should be the name of a Durable Object binding in cloudflare.config.ts.
 // Pass ENV to work in a particular cloudflare environment
 
 const { DO_BINDING } = envOrDie(["DO_BINDING"]);

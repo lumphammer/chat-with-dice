@@ -1,13 +1,9 @@
-import { parseJSONC } from "../../configHelpers/parseJSONC";
-import fs from "fs";
+import { getWorkerConfig } from "../../configHelpers/getWorkerConfig";
 
 export function getClassNameForDOBinding(binding: string, env?: string) {
-  const wranglerConfig = parseJSONC(fs.readFileSync("wrangler.jsonc", "utf-8"));
-  const doConfigs = env
-    ? wranglerConfig.env[env].durable_objects.bindings
-    : wranglerConfig.durable_objects.bindings;
-  const className = doConfigs.find(
-    (config: any) => config.name === binding,
-  ).class_name;
-  return className;
+  const config = getWorkerConfig(env).env?.[binding];
+  if (!config || config.type !== "durable-object") {
+    throw new Error(`No Durable Object binding called ${binding}`);
+  }
+  return config.exportName;
 }

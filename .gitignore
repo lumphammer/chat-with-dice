@@ -27,3 +27,6 @@ pnpm-debug.log*
 .drizzle.env
 
 tmp
+
+# Cloudflare build output, generated types and local state
+.cloudflare/

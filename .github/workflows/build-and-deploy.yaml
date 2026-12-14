@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       cloudflare_env:
-        description: "Cloudflare env: baked in at build time (CLOUDFLARE_ENV) and used as wrangler --env on deploy. Empty targets the top-level (prod) config."
+        description: "Cloudflare env: passed to the build as Vite's --mode, which selects the config in cloudflare.config.ts. Empty builds for production."
         type: string
         required: false
         default: ""
@@ -63,19 +63,20 @@ jobs:
           CLOUDFLARE_ENV: ${{ inputs.cloudflare_env }}
         run: |
           echo "BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET}" > .env
-          pnpm run build
+          pnpm run build ${CLOUDFLARE_ENV:+--mode "$CLOUDFLARE_ENV"}
 
       - name: Instrument folder
         run: |
-          echo "ls -la dist/"
-          ls -la dist/
-          echo "cat dist/client/.assetsignore"
-          cat dist/client/.assetsignore
+          echo "cat .cloudflare/output/v1/workers/default/worker.config.json"
+          cat .cloudflare/output/v1/workers/default/worker.config.json
+          echo "ls -la .cloudflare/output/v1/workers/default/assets/"
+          ls -la .cloudflare/output/v1/workers/default/assets/
 
       - name: Publish to Cloudflare
         if: github.ref == 'refs/heads/main'
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          environment: ${{ inputs.cloudflare_env }}
+        # The environment is already baked into the build output (Worker name,
+        # bindings), so no --env/--mode is needed here.
+        run: pnpm exec cf deploy --prebuilt
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
