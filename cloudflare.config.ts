@@ -62,7 +62,7 @@ export default defineConfig((ctx) => {
               GOOGLE_CLIENT_ID: bindings.text(
                 "951353988201-r7mnlahgotir23h85l25aao1tt1iurcd.apps.googleusercontent.com",
               ),
-              DISCORD_CLIENT_ID: bindings.text("TODO"),
+              DISCORD_CLIENT_ID: bindings.text("1582003938821931040"),
               // D1 migrations live in ./migrations/coreD1 and are applied
               // with drizzle-kit (see package.json db:* scripts).
               CORE_D1: bindings.d1({
@@ -85,7 +85,7 @@ export default defineConfig((ctx) => {
               GOOGLE_CLIENT_ID: bindings.text(
                 "951353988201-099m7p5qd7dh088njenpr4eh07cqugi0.apps.googleusercontent.com",
               ),
-              DISCORD_CLIENT_ID: bindings.text("1519291459231285328"),
+              DISCORD_CLIENT_ID: bindings.text("1582003938821931040"),
               // D1 migrations live in ./migrations/coreD1 and are applied
               // with drizzle-kit (see package.json db:* scripts).
               CORE_D1: bindings.d1({
