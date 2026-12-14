@@ -34,7 +34,7 @@
   "dependencies": {
     "@ark-ui/react": "^5.40.1",
     "@astrojs/check": "0.9.12",
-    "@astrojs/cloudflare": "14.4.10",
+    "@astrojs/cloudflare": "15.0.0",
     "@astrojs/compiler-rs": "^0.5.3",
     "@astrojs/react": "7.1.9",
     "@better-auth/drizzle-adapter": "^1.7.29",
