@@ -65,10 +65,13 @@ export default defineConfig((ctx) => {
               DISCORD_CLIENT_ID: bindings.text("1582003938821931040"),
               // D1 migrations live in ./migrations/coreD1 and are applied
               // with drizzle-kit (see package.json db:* scripts).
+              // database name: chat-with-dice-staging
               CORE_D1: bindings.d1({
-                name: "chat-with-dice-staging",
                 id: "454c91ea-ab3d-4966-a8e3-9c4063e28eda",
               }),
+              // Astro sessions. Declared here with its ID, otherwise the Astro
+              // adapter adds an ID-less binding.
+              SESSION: bindings.kv({ id: "ff4471b7c4b74a02aa7cad26ebbdf06c" }),
               PUBLIC_R2: bindings.r2({ name: "chat-with-dice-staging" }),
               PRIVATE_R2: bindings.r2({
                 name: "chat-with-dice-private-staging",
@@ -88,10 +91,13 @@ export default defineConfig((ctx) => {
               DISCORD_CLIENT_ID: bindings.text("1582003938821931040"),
               // D1 migrations live in ./migrations/coreD1 and are applied
               // with drizzle-kit (see package.json db:* scripts).
+              // database name: chat-with-dice-prod
               CORE_D1: bindings.d1({
-                name: "chat-with-dice-prod",
                 id: "5731c416-a44c-433a-9e16-080a97f50053",
               }),
+              // Astro sessions (namespace title:
+              // astro-realtime-chat-app-session).
+              SESSION: bindings.kv({ id: "e1346e9f171c4a929c1d72fb30f937e1" }),
               PUBLIC_R2: bindings.r2({ name: "chat-with-dice" }),
               PRIVATE_R2: bindings.r2({ name: "chat-with-dice-private" }),
             }),
